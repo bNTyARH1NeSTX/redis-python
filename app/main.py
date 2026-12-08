@@ -20,7 +20,7 @@ def main():
                 selector.register(connection,selectors.EVENT_READ)
             else:
                 client_socket = key.fileobj
-                data = connection.recv(1024)
+                data = client_socket.recv(1024)
                 if not data:
                     break
                 client_socket.sendall(b"+PONG\r\n")
