@@ -22,7 +22,9 @@ def main():
                 client_socket = key.fileobj
                 data = client_socket.recv(1024)
                 if not data:
-                    break
+                    selector.unregister(client_socket)
+                    client_socket.close()
+                    continue
                 client_socket.sendall(b"+PONG\r\n")
                 
 if __name__ == "__main__":

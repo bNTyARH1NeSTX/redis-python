@@ -46,12 +46,12 @@ def parse_respFirstByte(data):
         b"#": parse_boolean,
         b",": parse_double,
         b"(": parse_big_number,
-        b"!": parse_bulk_error,
-        b"=": parse_verbatim_string,
-        b"%": parse_map,
-        b"|": parse_attribute,
-        b"~": parse_set,
-        b">": parse_push
+     #   b"!": parse_bulk_error,
+      #  b"=": parse_verbatim_string,
+       # b"%": parse_map,
+        #b"|": parse_attribute,
+        #b"~": parse_set,
+        #b">": parse_push
     }
 
     fb = data[:1]
@@ -84,7 +84,7 @@ def parse_integer(result):
 
 # Bulk shit
 def parse_bulk_string(data, end):
-    length = data[1:end]
+    length = int(data[1:end])
     
     if not re.fullmatch(rb"(-1|[0-9]+)",length):
         raise ValueError("Invalid length")
@@ -101,7 +101,7 @@ def parse_bulk_string(data, end):
     return result, consumed
 
 def parse_array(data,end):
-    length = data[1:end]
+    length = int(data[1:end])
     if not re.fullmatch(rb"(-1|[0-9]+)",length):
         raise ValueError("Invalid length")
         
@@ -137,7 +137,7 @@ def parse_double(result):
     special_values = (b"inf", b"-inf", b"nan")
     if result in special_values:
         return float(result)
-    if not re.fullmatch(rb"[+-]?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)", result):
+    if not re.fullmatch(rb"[+-]?[0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)?", result):
         raise ValueError("Invalid RESP float")
     return float(result)
 
