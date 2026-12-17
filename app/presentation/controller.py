@@ -7,6 +7,13 @@ class RedisController:
         
     def handle(self, data: bytes) -> bytes:
         parsedArgs = parser_stream(data)
+        responses = b""
+        for request in parsedArgs:
+            command = request[0]
+            args = request[1:]        
+            result = self.dispatcher.dispatch(command,args)
+            responses.append(serialize(result))
+        return responses
+
         
-        return self.dispatcher(parsedArgs)
         
